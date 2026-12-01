@@ -301,7 +301,7 @@ function People() {
   const { t, lang } = useLang();
   const nav = useNav();
   const toast = useToast();
-  const [off, setOff] = useState(-1);
+  const [off, setOff] = useState(0);
   const mon = addDays(mondayOf(today()), off * 7);
   const days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(mon, i));
   const data = useLoad(async () => {
