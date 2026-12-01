@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekte – GHZ Bau GmbH</title>
+<meta name="description" content="GHZ Bau GmbH aus Monheim am Rhein: Lüftung, Heizung und Sanitär aus einer Hand – deutschlandweit für Wohnbau, Gewerbe und öffentliche Auftraggeber.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:#1C1E33;background:#fff}
+a{color:#1C1E33;text-decoration:none}a:hover{color:#A1366E}
+*{box-sizing:border-box}img{max-width:100%}button,input,select,textarea{font-family:inherit}button{cursor:pointer}
+.ghz-tag{display:inline-block;margin:0;background:linear-gradient(100deg,#A1366E 0%,#B84580 100%);color:#fff;font-weight:800;line-height:1.15;padding:.14em 1em .18em .5em;clip-path:polygon(0 0,100% 0,calc(100% - .55em) 100%,0 100%);letter-spacing:-0.01em}
+.ghz-tag::after{content:"";display:inline-block;width:.32em;height:.32em;margin-left:.35em;background:#FCB414;clip-path:polygon(0 0,100% 50%,0 100%);vertical-align:.12em}
+.ghz-hl{background:linear-gradient(100deg,#A1366E,#B84580);padding:0 .18em;margin:0 -.04em;border-radius:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:nowrap}
+.ghz-card{transition:transform .2s ease,box-shadow .2s ease}.ghz-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(28,30,51,.14)}
+.ghz-in{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid #D9D2D9;border-radius:10px;background:#fff;color:#1C1E33;min-height:48px}.ghz-in:focus{outline:3px solid rgba(184,69,128,.3);border-color:#A1366E}
+.ghz-lb{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ghz-burger{display:none}.ghz-scroll{scrollbar-width:none}.ghz-scroll::-webkit-scrollbar{display:none}
+@media (max-width:1180px){.ghz-links,.ghz-lang{display:none!important}.ghz-burger{display:flex!important}}
+@media (min-width:1181px){.ghz-mobile{display:none!important}}
+@media (max-width:640px){.ghz-intro{align-items:flex-start!important;text-align:left!important}.ghz-svc{padding:24px 22px!important;gap:12px!important;border-radius:18px!important}.ghz-svc>div:first-child{width:48px!important;height:48px!important;border-radius:12px!important}.ghz-svc h3{font-size:24px!important}.ghz-chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}.ghz-chips::-webkit-scrollbar{display:none}.ghz-chips button{padding:9px 16px!important;min-height:40px!important;font-size:14px!important}.ghz-card:hover{transform:none;box-shadow:none}.ghz-photo{height:240px!important}.ghz-hero-img{opacity:.3!important}}
+sc-if,sc-for{display:contents}
+</style>
+</head>
+<body>
+<div id="app"><noscript>GHZ Bau GmbH · Rheinpromenade 2, 40789 Monheim am Rhein · +49 157 72996036 · info@ghzbau.de</noscript></div>
+<template id="tpl"><div style="width:100%;font-family:'Manrope',system-ui,sans-serif">
+<header style="background:#fff;border-bottom:1px solid #EEE9EE;position:relative;z-index:5">
+<div style="max-width:1240px;margin:0 auto;padding:14px clamp(16px,4vw,32px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;flex-shrink:0" aria-label="GHZ Bau GmbH">
+<img src="img/logo.svg" alt="" style="width:clamp(38px,8vw,46px);height:clamp(38px,8vw,46px);object-fit:contain">
+<span style="font-weight:800;font-size:clamp(16px,4vw,19px);letter-spacing:0.02em;color:#1C1E33;white-space:nowrap">GHZ BAU <span style="font-weight:500">GmbH</span></span>
+</a>
+<div style="display:flex;align-items:center;gap:14px;min-width:0">
+<nav class="ghz-links" aria-label="{{t.navLabel}}" style="display:flex;align-items:center;gap:22px;font-weight:600;font-size:15px">
+<a href="index.html" style="white-space:nowrap">{{t.navHome}}</a>
+<a href="ueber-uns.html" style="white-space:nowrap">{{t.navAbout}}</a>
+<a href="projekte.html" aria-current="page" style="white-space:nowrap;color:#A1366E">{{t.navProjects}}</a>
+<a href="aktuelles.html" style="white-space:nowrap">{{t.navNews}}</a>
+<a href="kontakt.html" style="white-space:nowrap">{{t.navContact}}</a>
+<a href="zusammenarbeit.html" style="background:#A1366E;color:#fff;padding:11px 18px;border-radius:10px;white-space:nowrap">{{t.navCoop}}</a>
+</nav>
+<div class="ghz-lang" style="display:flex;border:1px solid #DDD6DD;border-radius:999px;overflow:hidden;font-size:14px;flex-shrink:0">
+<button type="button" aria-pressed="{{isDe}}" onClick="{{setDe}}" style="{{deStyle}}">DE</button>
+<button type="button" aria-pressed="{{isCz}}" onClick="{{setCz}}" style="{{czStyle}}">CZ</button>
+</div>
+<button type="button" class="ghz-burger" aria-label="{{t.menu}}" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="width:48px;height:48px;border:0;border-radius:12px;background:#F1EEF1;align-items:center;justify-content:center;flex-shrink:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1E33" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav class="ghz-mobile" aria-label="{{t.navLabel}}" style="display:flex;flex-direction:column;padding:6px clamp(16px,4vw,32px) 20px;gap:2px;font-weight:700;font-size:19px;border-top:1px solid #EEE9EE">
+<a href="index.html" style="padding:13px 4px">{{t.navHome}}</a>
+<a href="ueber-uns.html" style="padding:13px 4px">{{t.navAbout}}</a>
+<a href="projekte.html" style="padding:13px 4px;color:#A1366E">{{t.navProjects}}</a>
+<a href="aktuelles.html" style="padding:13px 4px">{{t.navNews}}</a>
+<a href="kontakt.html" style="padding:13px 4px">{{t.navContact}}</a>
+<a href="zusammenarbeit.html" style="margin-top:8px;background:#A1366E;color:#fff;padding:15px;border-radius:12px;text-align:center">{{t.navCoop}}</a>
+<div style="display:flex;gap:8px;margin-top:12px;font-size:15px">
+<button type="button" aria-pressed="{{isDe}}" onClick="{{setDe}}" style="{{deStyleM}}">Deutsch</button>
+<button type="button" aria-pressed="{{isCz}}" onClick="{{setCz}}" style="{{czStyleM}}">Čeština</button>
+</div>
+</nav>
+</sc-if>
+</header>
+<section style="background:#1C1E33;position:relative;overflow:hidden">
+<svg aria-hidden="true" viewBox="0 0 200 200" style="position:absolute;right:-30px;bottom:-60px;width:clamp(140px,24vw,320px);opacity:.16"><polygon points="100,0 200,50 100,100" fill="#B84580"/><polygon points="100,100 200,50 200,150" fill="#A1366E"/><polygon points="0,50 100,100 0,150" fill="#FCB414"/><polygon points="100,100 0,150 100,200" fill="#FAA719"/></svg>
+<div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,80px) clamp(18px,4vw,32px) clamp(36px,5.5vw,68px);display:flex;flex-direction:column;gap:clamp(14px,2vw,20px);align-items:flex-start">
+<nav aria-label="Breadcrumb" style="font-size:14px;font-weight:600;color:#A9A6B8;display:flex;gap:8px;flex-wrap:wrap"><a href="index.html" style="color:#D6D3E0">{{t.navHome}}</a><span aria-hidden="true">/</span><span style="color:#fff">{{t.navProjects}}</span></nav>
+<h1 class="ghz-tag" style="font-size:clamp(30px,6vw,56px)">{{t.heroTitle}}</h1>
+<p style="margin:0;color:#D6D3E0;font-size:clamp(16px,2.2vw,20px);line-height:1.6;max-width:640px">{{t.heroText}}</p>
+
+</div>
+</section>
+<sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+<section style="max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,32px) clamp(48px,7vw,88px)">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:clamp(20px,3vw,32px)">
+<div class="ghz-chips" role="group" aria-label="{{t.filterLabel}}" style="display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button type="button" aria-pressed="{{f.active}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button></sc-for>
+</div>
+<span style="font-size:15px;font-weight:600;color:#6A6C80">{{countText}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:clamp(16px,2.5vw,24px)">
+<sc-for list="{{featured}}" as="p" hint-placeholder-count="1">
+<article class="ghz-card" style="border-radius:22px;overflow:hidden;background:#F7F4F7;display:flex;flex-wrap:wrap">
+<img src="{{p.img}}" alt="{{p.alt}}" style="flex:1 1 520px;min-width:0;width:100%;height:auto;min-height:clamp(200px,32vw,400px);align-self:stretch;object-fit:cover">
+<div style="flex:1 1 320px;min-width:0;padding:clamp(20px,3.5vw,44px);display:flex;flex-direction:column;gap:12px;justify-content:center">
+<span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#A1366E">{{p.city}}</span>
+<h2 style="margin:0;font-size:clamp(22px,3.2vw,34px);line-height:1.2;font-weight:800">{{p.title}}</h2>
+<p style="margin:0;font-size:clamp(15px,1.8vw,17px);line-height:1.6;color:#3A3C52">{{p.long}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{p.trades}}" as="tr" hint-placeholder-count="2"><span style="{{tr.style}}">{{tr.label}}</span></sc-for></div>
+<button type="button" onClick="{{p.open}}" style="align-self:flex-start;margin-top:6px;border:0;background:#A1366E;color:#fff;border-radius:10px;padding:12px 20px;min-height:44px;font-weight:700;font-size:15px">{{t.details}} →</button>
+</div>
+</article>
+</sc-for>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,2.5vw,24px)">
+<sc-for list="{{rest}}" as="p" hint-placeholder-count="2">
+<article class="ghz-card" style="border-radius:20px;overflow:hidden;background:#F7F4F7;display:flex;flex-direction:column">
+<img src="{{p.img}}" alt="{{p.alt}}" style="width:100%;height:clamp(170px,20vw,230px);object-fit:cover">
+<div style="padding:clamp(18px,2.5vw,26px);display:flex;flex-direction:column;gap:10px;flex:1">
+<span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#A1366E">{{p.city}}</span>
+<h2 style="margin:0;font-size:clamp(19px,2.2vw,23px);line-height:1.25;font-weight:800">{{p.title}}</h2>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#3A3C52">{{p.short}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{p.trades}}" as="tr" hint-placeholder-count="2"><span style="{{tr.style}}">{{tr.label}}</span></sc-for></div>
+<button type="button" onClick="{{p.open}}" style="margin-top:auto;align-self:flex-start;border:0;background:transparent;padding:8px 0 0;min-height:44px;font-weight:700;font-size:15px;color:#A1366E">{{t.details}} →</button>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0;font-size:17px;color:#3A3C52">{{t.empty}}</p></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{showDetail}}" hint-placeholder-val="{{ false }}">
+<section style="max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,32px) clamp(56px,9vw,100px)">
+<button type="button" onClick="{{back}}" style="display:flex;align-items:center;gap:8px;border:0;background:#F1EEF1;border-radius:10px;padding:12px 18px;min-height:44px;font-weight:700;font-size:16px;color:#1C1E33;margin-bottom:28px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>{{t.back}}</button>
+<div style="display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,56px);align-items:flex-start">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<button type="button" onClick="{{openLightbox}}" aria-label="{{t.enlarge}}" style="border:0;padding:0;background:none;border-radius:22px;overflow:hidden;display:block;width:100%">
+<img src="{{cur.img}}" alt="{{cur.alt}}" class="ghz-photo" style="display:block;width:100%;height:clamp(260px,40vw,500px);object-fit:cover">
+</button>
+<sc-if value="{{hasThumbs}}" hint-placeholder-val="{{ false }}"><div class="ghz-scroll" style="display:flex;gap:10px;overflow-x:auto"><sc-for list="{{thumbs}}" as="th" hint-placeholder-count="2"><button type="button" onClick="{{th.pick}}" aria-label="{{th.label}}" style="{{th.style}}"><img src="{{th.src}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></button></sc-for></div></sc-if>
+<span style="font-size:14px;color:#6A6C80">{{t.enlargeHint}}</span>
+</div>
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<span style="font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#A1366E">{{cur.city}}</span>
+<h2 style="margin:0;font-size:clamp(28px,4.5vw,42px);line-height:1.12;font-weight:800">{{cur.title}}</h2>
+<p style="margin:0;font-size:clamp(16px,2vw,18px);line-height:1.65;color:#3A3C52">{{cur.long}}</p>
+<dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;padding:clamp(18px,2.5vw,24px);border-radius:18px;background:#F7F4F7;font-size:16px">
+<dt style="font-weight:700;color:#6A6C80">{{t.lblPlace}}</dt><dd style="margin:0;font-weight:600">{{cur.city}}</dd>
+<dt style="font-weight:700;color:#6A6C80">{{t.lblTrades}}</dt><dd style="margin:0;font-weight:600">{{cur.tradesText}}</dd>
+<sc-if value="{{cur.hasClient}}" hint-placeholder-val="{{ false }}"><dt style="font-weight:700;color:#6A6C80">{{t.lblClient}}</dt><dd style="margin:0;font-weight:600">{{cur.client}}</dd></sc-if>
+<sc-if value="{{cur.hasPeriod}}" hint-placeholder-val="{{ false }}"><dt style="font-weight:700;color:#6A6C80">{{t.lblPeriod}}</dt><dd style="margin:0;font-weight:600">{{cur.period}}</dd></sc-if>
+</dl>
+<a href="zusammenarbeit.html" style="align-self:flex-start;background:#FCB414;color:#1C1E33;font-weight:700;font-size:17px;padding:15px 24px;border-radius:12px">{{t.requestProject}}</a>
+</div>
+</div>
+<div style="margin-top:clamp(44px,7vw,80px);display:flex;flex-direction:column;gap:20px">
+<h3 style="margin:0;font-size:24px;font-weight:800">{{t.more}}</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px">
+<sc-for list="{{others}}" as="o" hint-placeholder-count="2">
+<button type="button" onClick="{{o.open}}" class="ghz-card" style="border:0;padding:0;text-align:left;background:#F7F4F7;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;color:#1C1E33">
+<img src="{{o.img}}" alt="{{o.alt}}" style="width:100%;height:170px;object-fit:cover">
+<span style="padding:16px 20px 20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#A1366E">{{o.city}}</span><span style="font-size:18px;font-weight:800">{{o.title}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{lightbox}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{cur.title}}" style="position:fixed;inset:0;z-index:50;background:rgba(17,18,32,.92);display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,48px)">
+<button type="button" onClick="{{closeLightbox}}" aria-label="{{t.close}}" style="position:absolute;top:16px;right:16px;width:48px;height:48px;border:0;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1E33" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<img src="{{cur.img}}" alt="{{cur.alt}}" style="max-width:100%;max-height:85vh;border-radius:14px;object-fit:contain">
+</div>
+</sc-if>
+<section style="background:#F7F4F7">
+<div style="max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,90px) clamp(18px,4vw,32px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px">
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:clamp(28px,4.5vw,42px);line-height:1.15;font-weight:800">{{t.ctaTitle}}</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#3A3C52;max-width:560px">{{t.ctaText}}</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="zusammenarbeit.html" style="background:#A1366E;color:#fff;font-weight:700;font-size:17px;padding:16px 26px;border-radius:12px">{{t.requestProject}}</a>
+<a href="tel:+4915772996036" style="border:2px solid #1C1E33;color:#1C1E33;font-weight:700;font-size:17px;padding:14px 24px;border-radius:12px">+49 157 72996036</a>
+</div>
+</div>
+</section>
+<footer style="background:#1C1E33;color:#D6D3E0">
+<div style="max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,80px) clamp(18px,4vw,32px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px"><img src="img/logo.svg" alt="" style="width:44px;height:44px"><span style="font-weight:800;font-size:19px;color:#fff">GHZ BAU GmbH</span></div>
+<p style="margin:0;font-size:16px;line-height:1.6">{{t.footerClaim}}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:16px">
+<span style="color:#FCB414;font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase">{{t.navContact}}</span>
+<span>Rheinpromenade 2<br>40789 Monheim am Rhein</span>
+<a href="tel:+4915772996036" style="color:#fff">+49 157 72996036</a>
+<a href="mailto:info@ghzbau.de" style="color:#fff">info@ghzbau.de</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:16px">
+<span style="color:#FCB414;font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase">{{t.navH}}</span>
+<a href="index.html" style="color:#D6D3E0">{{t.navHome}}</a>
+<a href="ueber-uns.html" style="color:#D6D3E0">{{t.navAbout}}</a>
+<a href="projekte.html" style="color:#D6D3E0">{{t.navProjects}}</a>
+<a href="aktuelles.html" style="color:#D6D3E0">{{t.navNews}}</a>
+<a href="zusammenarbeit.html" style="color:#D6D3E0">{{t.navCoop}}</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:16px">
+<span style="color:#FCB414;font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase">{{t.legal}}</span>
+<a href="impressum.html#impressum" style="color:#D6D3E0">Impressum</a>
+<a href="impressum.html#datenschutz" style="color:#D6D3E0">{{t.privacy}}</a>
+</div>
+</div>
+<div style="max-width:1240px;margin:0 auto;padding:24px clamp(18px,4vw,32px) 32px;border-top:1px solid #34364D;font-size:14px;color:#A9A6B8">{{t.copyright}}</div>
+</footer>
+</div></template>
+
+<script src="js/dc.js"></script>
+<script>
+
+var SUPA_URL = 'https://yesbnicuvacvzcdqwasv.supabase.co', SUPA_KEY = 'sb_publishable_Bs5FI-Zg5r1Bv8O08rmLOw_lDTnpvQ_';
+function supaGet(path) {
+  return fetch(SUPA_URL + '/rest/v1/' + path, { headers: { apikey: SUPA_KEY, Accept: 'application/json' } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+}
+function firstSentence(t) { if (!t) return ''; var m = t.match(/^.*?[.!?](\s|$)/); var s = (m ? m[0] : t).trim(); return s.length > 160 ? s.slice(0, 157) + '…' : s; }
+window.sendInquiry = function (kind, form) {
+  var fd = new FormData(form), data = {};
+  fd.forEach(function (v, k) { if (k === 'consent') return; data[k] = data[k] ? data[k] + ', ' + v : v; });
+  var row = { kind: kind, name: data.name || data.company || null, email: data.email || null, phone: data.phone || data.tel || null,
+    message: data.message || data.msg || null, data: data, lang: (function () { try { return localStorage.getItem('ghz-lang') || 'de'; } catch (e) { return 'de'; } })() };
+  fetch(SUPA_URL + '/rest/v1/inquiries', { method: 'POST', headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).catch(function () {});
+  var nf = new URLSearchParams(); nf.append('form-name', kind);
+  Object.keys(data).forEach(function (k) { nf.append(k, data[k]); });
+  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: nf.toString() }).catch(function () {});
+};
+
+const IMG = {
+  hala: 'img/halle.jpg',
+  vzt: 'img/technikraum.jpg',
+  leiter: 'img/monteure.jpg'
+};
+const LS_KEY = 'ghz-lang';
+function readLang() { try { return localStorage.getItem(LS_KEY) === 'cz' ? 'cz' : 'de'; } catch (e) { return 'de'; } }
+function writeLang(v) { try { localStorage.setItem(LS_KEY, v); } catch (e) {} }
+function readHash() { try { return (window.location.hash || '').replace('#', ''); } catch (e) { return ''; } }
+const COMMON = {
+  de: { navLabel: 'Hauptnavigation', navHome: 'Startseite', navAbout: 'Über uns', navProjects: 'Projekte', navNews: 'Aktuelles', navContact: 'Kontakt', navCoop: 'Zusammenarbeit', navH: 'Navigation', menu: 'Menü öffnen',
+    vent: 'Lüftung', heat: 'Heizung', san: 'Sanitär', call: 'Jetzt anrufen', requestProject: 'Projekt anfragen',
+    footerClaim: 'Lüftung, Heizung und Sanitär – alles aus einer Hand, deutschlandweit.', legal: 'Rechtliches', privacy: 'Datenschutz', copyright: '© 2026 GHZ Bau GmbH. Alle Rechte vorbehalten.' },
+  cz: { navLabel: 'Hlavní navigace', navHome: 'Úvod', navAbout: 'O nás', navProjects: 'Projekty', navNews: 'Aktuality', navContact: 'Kontakt', navCoop: 'Spolupráce', navH: 'Navigace', menu: 'Otevřít menu',
+    vent: 'Vzduchotechnika', heat: 'Topení', san: 'Sanita', call: 'Zavolejte nám', requestProject: 'Poptat projekt',
+    footerClaim: 'Vzduchotechnika, topení a sanita – vše z jedné ruky, po celém Německu.', legal: 'Právní informace', privacy: 'Ochrana osobních údajů', copyright: '© 2026 GHZ Bau GmbH. Všechna práva vyhrazena.' }
+};
+const LANG_ON = 'font:inherit;font-weight:700;border:0;background:#1C1E33;color:#fff;padding:8px 14px;min-height:36px';
+const LANG_OFF = 'font:inherit;font-weight:700;border:0;background:#fff;color:#1C1E33;padding:8px 14px;min-height:36px';
+const LANGM_ON = 'font:inherit;font-weight:700;flex:1;min-height:46px;border:0;border-radius:10px;background:#1C1E33;color:#fff';
+const LANGM_OFF = 'font:inherit;font-weight:700;flex:1;min-height:46px;border:1px solid #DDD6DD;border-radius:10px;background:#fff;color:#1C1E33';
+const CHIP = 'font-size:15px;font-weight:700;padding:10px 18px;min-height:44px;border-radius:999px;white-space:nowrap;';
+const CHIP_ON = CHIP + 'border:2px solid #A1366E;background:#A1366E;color:#fff';
+const CHIP_OFF = CHIP + 'border:2px solid #DDD6DD;background:#fff;color:#1C1E33';
+function baseVals(self, PT) {
+  const st = self.state || {};
+  const lang = st.lang || readLang();
+  const t = Object.assign({}, COMMON[lang], PT[lang]);
+  const open = !!st.menuOpen;
+  const setLang = (v) => { writeLang(v); self.setState({ lang: v, menuOpen: false }); };
+  return { st, lang, t, isDe: lang === 'de', isCz: lang === 'cz',
+    deStyle: lang === 'de' ? LANG_ON : LANG_OFF, czStyle: lang === 'cz' ? LANG_ON : LANG_OFF,
+    deStyleM: lang === 'de' ? LANGM_ON : LANGM_OFF, czStyleM: lang === 'cz' ? LANGM_ON : LANGM_OFF,
+    setDe: () => setLang('de'), setCz: () => setLang('cz'),
+    menuOpen: open, toggleMenu: () => self.setState({ menuOpen: !open }) };
+}
+function topScroll() { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
+
+const T = {
+  de: { heroTitle: 'Unsere Projekte', heroText: 'Ein Einblick in Baustellen, auf denen wir Lüftung, Heizung und Sanitär umsetzen – vom Sportbau bis zum Gewerbeobjekt.',
+    filterLabel: 'Nach Gewerk filtern', all: 'Alle', countOne: 'Projekt', countMany: 'Projekte',
+    details: 'Projekt ansehen', back: 'Alle Projekte', enlarge: 'Foto vergrößern', enlargeHint: 'Zum Vergrößern auf das Foto tippen.',
+    lblPlace: 'Ort', lblTrades: 'Gewerke', lblPeriod: 'Zeitraum', lblClient: 'Bauherr', more: 'Weitere Projekte', close: 'Schließen',
+    empty: 'Für dieses Gewerk sind noch keine Projekte veröffentlicht.',
+    ctaTitle: 'Ihr Projekt als nächstes?', ctaText: 'Erzählen Sie uns, was Sie planen – wir melden uns zeitnah mit einem Angebot.' },
+  cz: { heroTitle: 'Naše projekty', heroText: 'Pohled na stavby, kde realizujeme vzduchotechniku, topení a sanitu – od sportovních hal po komerční objekty.',
+    filterLabel: 'Filtrovat podle oboru', all: 'Vše', countOne: 'projekt', countMany: 'projekty',
+    details: 'Zobrazit projekt', back: 'Všechny projekty', enlarge: 'Zvětšit fotku', enlargeHint: 'Klepnutím na fotku ji zvětšíte.',
+    lblPlace: 'Místo', lblTrades: 'Obory', lblPeriod: 'Období', lblClient: 'Investor', more: 'Další projekty', close: 'Zavřít',
+    empty: 'Pro tento obor zatím nejsou zveřejněné žádné projekty.',
+    ctaTitle: 'Bude další projekt váš?', ctaText: 'Napište nám, co plánujete – brzy se ozveme s nabídkou.' }
+};
+var PROJECTS = [
+  { id: 'dortmund', img: 'img/dortmund.jpg', trades: ['vent', 'heat', 'san'],
+    de: { title: 'Wohnen & Kita an der Bornstraße', city: 'Dortmund-Nordstadt', short: 'Heizung, Lüftung und Sanitär für 42 geförderte Wohnungen und eine Kita.', long: 'In der Dortmunder Nordstadt entstehen an der Bornstraße 42 öffentlich geförderte Wohnungen und eine Kindertagesstätte. Bauherr ist das Immobilienunternehmen Türk aus Ratingen. Seit September 2026 führt GHZ Bau hier die komplette Haustechnik aus: Heizung, Lüftung und Sanitär.', client: 'Türk Immobilien, Ratingen', period: 'seit September 2026 · Fertigstellung geplant Juli 2027', alt: 'Luftaufnahme des eingerüsteten Neubaus an der Bornstraße in Dortmund' },
+    cz: { title: 'Byty a školka na Bornstraße', city: 'Dortmund-Nordstadt', short: 'Topení, vzduchotechnika a sanita pro 42 dotovaných bytů a školku.', long: 'V dortmundské čtvrti Nordstadt vzniká na Bornstraße 42 dotovaných bytů a mateřská školka. Investorem je realitní společnost Türk z Ratingenu. GHZ Bau zde od září 2026 provádí kompletní technické zařízení budovy: topení, vzduchotechniku i sanitu.', client: 'Türk Immobilien, Ratingen', period: 'od září 2026 · dokončení plánováno červenec 2027', alt: 'Letecký pohled na novostavbu v lešení na Bornstraße v Dortmundu' } },
+  { id: 'welle', img: 'img/die-welle.jpg', trades: ['san'],
+    de: { title: 'Die Welle Köln – Neubauquartier', city: 'Köln-Marienburg', short: 'Sanitärinstallation im neuen Wohnquartier mit 752 Wohnungen.', long: 'Auf dem ehemaligen Gelände der Deutschen Welle am Raderberggürtel entsteht mit „Die Welle“ eines der größten Wohnbauprojekte Kölns: 752 Wohnungen, eine Kita sowie Gewerbeflächen. GHZ Bau hat in diesem Quartier die Sanitärinstallation ausgeführt.', alt: 'Luftaufnahme des Neubauquartiers Die Welle in Köln-Marienburg' },
+    cz: { title: 'Die Welle Köln – nová čtvrť', city: 'Kolín nad Rýnem-Marienburg', short: 'Instalace sanity v nové obytné čtvrti s 752 byty.', long: 'Na bývalém areálu Deutsche Welle u Raderberggürtelu vzniká „Die Welle“ – jeden z největších bytových projektů v Kolíně nad Rýnem: 752 bytů, školka a komerční prostory. GHZ Bau v této čtvrti provedla instalaci sanity.', alt: 'Letecký pohled na novou čtvrť Die Welle v Kolíně nad Rýnem' } },
+  { id: 'wbgs', img: 'img/wbgs-halle.jpg', gallery: ['img/wbgs-bau.jpg', IMG.hala], trades: ['vent', 'heat', 'san'],
+    de: { title: 'Sechsfach-Sporthalle Willy-Brandt-Gesamtschule', city: 'Köln-Höhenhaus', short: 'Heizung, Lüftung und Sanitär für die neue Sechsfach-Sporthalle (ARGE WBGS).', long: 'Im Rahmen des Neubaus der Willy-Brandt-Gesamtschule in Köln-Höhenhaus ist eine neue Sechsfach-Sporthalle entstanden. Bauherr ist die Gebäudewirtschaft der Stadt Köln. GHZ Bau hat in der Arbeitsgemeinschaft ARGE WBGS die komplette Haustechnik der Halle umgesetzt: Heizung, Lüftung und Sanitär aus einer Hand.', client: 'Gebäudewirtschaft der Stadt Köln', alt: 'Innenansicht der neuen Sporthalle mit Tribüne' },
+    cz: { title: 'Šestinásobná sportovní hala Willy-Brandt-Gesamtschule', city: 'Kolín nad Rýnem-Höhenhaus', short: 'Topení, vzduchotechnika a sanita pro novou šestinásobnou sportovní halu (ARGE WBGS).', long: 'V rámci novostavby školy Willy-Brandt-Gesamtschule v Kolíně-Höhenhausu vznikla nová šestinásobná sportovní hala. Investorem je správa budov města Kolína (Gebäudewirtschaft der Stadt Köln). GHZ Bau v rámci sdružení ARGE WBGS provedla kompletní technické zařízení haly: topení, vzduchotechniku i sanitu z jedné ruky.', client: 'Gebäudewirtschaft der Stadt Köln', alt: 'Interiér nové sportovní haly s tribunou' } },
+  { id: 'duexx', img: 'img/duexx.jpg', gallery: [IMG.vzt], trades: ['heat'],
+    de: { title: 'DÜXX – Bürohochhaus der STRABAG', city: 'Köln-Deutz', short: 'Heizungsinstallation im 16-geschossigen Bürohochhaus.', long: 'An der Siegburger Straße in Köln-Deutz entsteht mit dem DÜXX ein 16-geschossiges Bürohochhaus – Teil des Ensembles „Mattes & Düxx“ der STRABAG Real Estate, das eine DGNB-Zertifizierung in Gold anstrebt. Seit Mitte Oktober 2025 führt GHZ Bau hier die Heizungsinstallation aus.', period: 'ab Oktober 2025', alt: 'Visualisierung des Bürohochhauses DÜXX in Köln-Deutz' },
+    cz: { title: 'DÜXX – kancelářská výšková budova STRABAG', city: 'Kolín nad Rýnem-Deutz', short: 'Instalace topení v 16podlažní kancelářské budově.', long: 'Na Siegburger Straße v Kolíně-Deutzu vzniká DÜXX – 16podlažní kancelářská výšková budova, součást souboru „Mattes & Düxx“ společnosti STRABAG Real Estate, který usiluje o certifikaci DGNB Gold. GHZ Bau zde od poloviny října 2025 provádí instalaci topení.', period: 'od října 2025', alt: 'Vizualizace kancelářské budovy DÜXX v Kolíně-Deutzu' } },
+  { id: 'rad', img: 'img/radsport-luft.jpg', gallery: ['img/radsport-bau.jpg', IMG.leiter], trades: ['vent', 'heat', 'san'],
+    de: { title: 'Radsportzentrum NRW – Albert-Richter-Velodrom', city: 'Köln-Müngersdorf', short: 'Heizung, Lüftung und Sanitär für das neue überdachte Radsportzentrum NRW.', long: 'Im Sportpark Müngersdorf, direkt neben dem RheinEnergieSTADION, entsteht das überdachte Radsportzentrum NRW – künftig Heimat für Kadermannschaften, Nachwuchsförderung sowie Schul- und Hochschulsport. Bauherrin ist die Kölner Sportstätten GmbH, die Fertigstellung ist für 2027 geplant. GHZ Bau bringt hier seine Erfahrung in Heizung, Lüftung und Sanitär ein.', client: 'Kölner Sportstätten GmbH', period: 'Fertigstellung geplant 2027', alt: 'Luftaufnahme des Radsportzentrums NRW im Bau mit Dachtragwerk' },
+    cz: { title: 'Cyklistické centrum NRW – Albert-Richter-Velodrom', city: 'Kolín nad Rýnem-Müngersdorf', short: 'Topení, vzduchotechnika a sanita pro nové kryté cyklistické centrum NRW.', long: 'Ve sportovním parku Müngersdorf, hned vedle stadionu RheinEnergieSTADION, vzniká kryté cyklistické centrum NRW – budoucí domov reprezentačních týmů, mládeže i školního a vysokoškolského sportu. Investorem je Kölner Sportstätten GmbH, dokončení je plánováno na rok 2027. GHZ Bau zde zajišťuje topení, vzduchotechniku a sanitu.', client: 'Kölner Sportstätten GmbH', period: 'dokončení plánováno 2027', alt: 'Letecký pohled na stavbu cyklistického centra NRW s konstrukcí střechy' } }
+];
+const TRADE_STYLE = {
+  vent: 'font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:#fff;border:1.5px solid #B84580;color:#A1366E',
+  heat: 'font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:#FCB414;color:#1C1E33',
+  san: 'font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:#1C1E33;color:#fff'
+};
+class Component extends DCLogic {
+  renderVals() {
+    const b = baseVals(this, T); const st = b.st; const t = b.t; const lang = b.lang;
+    const filter = st.filter || 'all'; const sel = st.sel || null;
+    const all = PROJECTS.map((p) => { const d = p[lang]; return {
+      id: p.id, img: p.img, imgs: [p.img].concat(p.gallery || []), title: d.title, city: d.city, short: d.short, long: d.long, alt: d.alt, keys: p.trades,
+      trades: p.trades.map((k) => ({ label: t[k], style: TRADE_STYLE[k] })), tradesText: p.trades.map((k) => t[k]).join(', '),
+      period: d.period || '', hasPeriod: !!d.period, client: d.client || '', hasClient: !!d.client,
+      open: () => { this.setState({ sel: p.id, lightbox: false, imgIdx: 0 }); topScroll(); } }; });
+    const visible = filter === 'all' ? all : all.filter((p) => p.keys.indexOf(filter) !== -1);
+    const found = sel ? all.find((p) => p.id === sel) : null;
+    const idx = st.imgIdx || 0;
+    const cur = found ? Object.assign({}, found, { img: found.imgs[idx] || found.img }) : null;
+    const thumbs = found && found.imgs.length > 1 ? found.imgs.map((u, i) => ({ src: u, label: (i + 1) + ' / ' + found.imgs.length,
+      style: 'border:3px solid ' + (i === idx ? '#A1366E' : 'transparent') + ';padding:0;border-radius:12px;overflow:hidden;width:96px;height:68px;background:#F1EEF1;flex-shrink:0',
+      pick: () => this.setState({ imgIdx: i }) })) : [];
+    return Object.assign(b, {
+      thumbs, hasThumbs: thumbs.length > 0,
+      filters: ['all', 'vent', 'heat', 'san'].map((k) => ({ label: t[k], active: filter === k, style: filter === k ? CHIP_ON : CHIP_OFF, pick: () => this.setState({ filter: k }) })),
+      featured: visible.slice(0, 1), rest: visible.slice(1), noResults: visible.length === 0,
+      countText: visible.length + ' ' + (visible.length === 1 ? t.countOne : t.countMany),
+      showList: !cur, showDetail: !!cur,
+      cur: cur || { img: '', alt: '', title: '', long: '', city: '', tradesText: '', period: '', hasPeriod: false, client: '', hasClient: false },
+      others: cur ? all.filter((p) => p.id !== cur.id) : [],
+      back: () => { this.setState({ sel: null, lightbox: false }); topScroll(); },
+      lightbox: !!(cur && st.lightbox), openLightbox: () => this.setState({ lightbox: true }), closeLightbox: () => this.setState({ lightbox: false })
+    });
+  }
+}
+
+function loadData() {
+  return supaGet('web_projects?published=eq.true&order=sort.asc,created_at.desc').then(function (rows) {
+    if (!rows || !rows.length) return;
+    var fb = PROJECTS;
+    PROJECTS = rows.map(function (r, i) {
+      var photos = (r.photos && r.photos.length) ? r.photos : [];
+      var old = fb.find(function (p) { return p.de.title === r.title_de; });
+      var img = photos[0] || (old ? old.img : IMG.leiter);
+      var gallery = photos.length ? photos.slice(1) : (old && old.gallery ? old.gallery : []);
+      var mk = function (title, text, period, alt) { return { title: title, city: r.place || '', short: firstSentence(text), long: text || '', client: r.client || undefined, period: period || undefined, alt: alt }; };
+      return { id: r.id, img: img, gallery: gallery, trades: r.trades || [],
+        de: mk(r.title_de, r.text_de, r.period_de, r.title_de), cz: mk(r.title_cz || r.title_de, r.text_cz || r.text_de, r.period_cz, r.title_cz || r.title_de) };
+    });
+  }).catch(function () {});
+}
+
+
+(loadData()).then(function () { mountDC(Component, document.getElementById('app'), document.getElementById('tpl')); });
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – GHZ Bau GmbH</title>
+<meta name="description" content="GHZ Bau GmbH aus Monheim am Rhein: Lüftung, Heizung und Sanitär aus einer Hand – deutschlandweit für Wohnbau, Gewerbe und öffentliche Auftraggeber.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:#1C1E33;background:#fff}
+a{color:#1C1E33;text-decoration:none}a:hover{color:#A1366E}
+*{box-sizing:border-box}img{max-width:100%}button,input,select,textarea{font-family:inherit}button{cursor:pointer}
+.ghz-tag{display:inline-block;margin:0;background:linear-gradient(100deg,#A1366E 0%,#B84580 100%);color:#fff;font-weight:800;line-height:1.15;padding:.14em 1em .18em .5em;clip-path:polygon(0 0,100% 0,calc(100% - .55em) 100%,0 100%);letter-spacing:-0.01em}
+.ghz-tag::after{content:"";display:inline-block;width:.32em;height:.32em;margin-left:.35em;background:#FCB414;clip-path:polygon(0 0,100% 50%,0 100%);vertical-align:.12em}
+.ghz-hl{background:linear-gradient(100deg,#A1366E,#B84580);padding:0 .18em;margin:0 -.04em;border-radius:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:nowrap}
+.ghz-card{transition:transform .2s ease,box-shadow .2s ease}.ghz-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(28,30,51,.14)}
+.ghz-in{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid #D9D2D9;border-radius:10px;background:#fff;color:#1C1E33;min-height:48px}.ghz-in:focus{outline:3px solid rgba(184,69,128,.3);border-color:#A1366E}
+.ghz-lb{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ghz-burger{display:none}.ghz-scroll{scrollbar-width:none}.ghz-scroll::-webkit-scrollbar{display:none}
+@media (max-width:1180px){.ghz-links,.ghz-lang{display:none!important}.ghz-burger{display:flex!important}}
+@media (min-width:1181px){.ghz-mobile{display:none!important}}
+@media (max-width:640px){.ghz-intro{align-items:flex-start!important;text-align:left!important}.ghz-svc{padding:24px 22px!important;gap:12px!important;border-radius:18px!important}.ghz-svc>div:first-child{width:48px!important;height:48px!important;border-radius:12px!important}.ghz-svc h3{font-size:24px!important}.ghz-chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}.ghz-chips::-webkit-scrollbar{display:none}.ghz-chips button{padding:9px 16px!important;min-height:40px!important;font-size:14px!important}.ghz-card:hover{transform:none;box-shadow:none}.ghz-photo{height:240px!important}.ghz-hero-img{opacity:.3!important}}
+sc-if,sc-for{display:contents}
+</style>
+</head>
+<body>
+<div id="app"><noscript>GHZ Bau GmbH · Rheinpromenade 2, 40789 Monheim am Rhein · +49 157 72996036 · info@ghzbau.de</noscript></div>
+<template id="tpl"><div style="width:100%;font-family:'Manrope',system-ui,sans-serif">
+<header style="background:#fff;border-bottom:1px solid #EEE9EE;position:relative;z-index:5">
+<div style="max-width:1240px;margin:0 auto;padding:14px clamp(16px,4vw,32px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;flex-shrink:0" aria-label="GHZ Bau GmbH">
+<img src="img/logo.svg" alt="" style="width:clamp(38px,8vw,46px);height:clamp(38px,8vw,46px);object-fit:contain">
+<span style="font-weight:800;font-size:clamp(16px,4vw,19px);letter-spacing:0.02em;color:#1C1E33;white-space:nowrap">GHZ BAU <span style="font-weight:500">GmbH</span></span>
+</a>
+<div style="display:flex;align-items:center;gap:14px;min-width:0">
+<nav class="ghz-links" aria-label="{{t.navLabel}}" style="display:flex;align-items:center;gap:22px;font-weight:600;font-size:15px">
+<a href="index.html" style="white-space:nowrap">{{t.navHome}}</a>
+<a href="ueber-uns.html" style="white-space:nowrap">{{t.navAbout}}</a>
+<a href="projekte.html" style="white-space:nowrap">{{t.navProjects}}</a>
+<a href="aktuelles.html" style="white-space:nowrap">{{t.navNews}}</a>
+<a href="kontakt.html" aria-current="page" style="white-space:nowrap;color:#A1366E">{{t.navContact}}</a>
+<a href="zusammenarbeit.html" style="background:#A1366E;color:#fff;padding:11px 18px;border-radius:10px;white-space:nowrap">{{t.navCoop}}</a>
+</nav>
+<div class="ghz-lang" style="display:flex;border:1px solid #DDD6DD;border-radius:999px;overflow:hidden;font-size:14px;flex-shrink:0">
+<button type="button" aria-pressed="{{isDe}}" onClick="{{setDe}}" style="{{deStyle}}">DE</button>
+<button type="button" aria-pressed="{{isCz}}" onClick="{{setCz}}" style="{{czStyle}}">CZ</button>
+</div>
+<button type="button" class="ghz-burger" aria-label="{{t.menu}}" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="width:48px;height:48px;border:0;border-radius:12px;background:#F1EEF1;align-items:center;justify-content:center;flex-shrink:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1E33" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav class="ghz-mobile" aria-label="{{t.navLabel}}" style="display:flex;flex-direction:column;padding:6px clamp(16px,4vw,32px) 20px;gap:2px;font-weight:700;font-size:19px;border-top:1px solid #EEE9EE">
+<a href="index.html" style="padding:13px 4px">{{t.navHome}}</a>
+<a href="ueber-uns.html" style="padding:13px 4px">{{t.navAbout}}</a>
+<a href="projekte.html" style="padding:13px 4px">{{t.navProjects}}</a>
+<a href="aktuelles.html" style="padding:13px 4px">{{t.navNews}}</a>
+<a href="kontakt.html" style="padding:13px 4px;color:#A1366E">{{t.navContact}}</a>
+<a href="zusammenarbeit.html" style="margin-top:8px;background:#A1366E;color:#fff;padding:15px;border-radius:12px;text-align:center">{{t.navCoop}}</a>
+<div style="display:flex;gap:8px;margin-top:12px;font-size:15px">
+<button type="button" aria-pressed="{{isDe}}" onClick="{{setDe}}" style="{{deStyleM}}">Deutsch</button>
+<button type="button" aria-pressed="{{isCz}}" onClick="{{setCz}}" style="{{czStyleM}}">Čeština</button>
+</div>
+</nav>
+</sc-if>
+</header>
+<section style="background:#1C1E33;position:relative;overflow:hidden">
+<svg aria-hidden="true" viewBox="0 0 200 200" style="position:absolute;right:-30px;bottom:-60px;width:clamp(140px,24vw,320px);opacity:.16"><polygon points="100,0 200,50 100,100" fill="#B84580"/><polygon points="100,100 200,50 200,150" fill="#A1366E"/><polygon points="0,50 100,100 0,150" fill="#FCB414"/><polygon points="100,100 0,150 100,200" fill="#FAA719"/></svg>
+<div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,80px) clamp(18px,4vw,32px) clamp(36px,5.5vw,68px);display:flex;flex-direction:column;gap:clamp(14px,2vw,20px);align-items:flex-start">
+<nav aria-label="Breadcrumb" style="font-size:14px;font-weight:600;color:#A9A6B8;display:flex;gap:8px;flex-wrap:wrap"><a href="index.html" style="color:#D6D3E0">{{t.navHome}}</a><span aria-hidden="true">/</span><span style="color:#fff">{{t.navContact}}</span></nav>
+<h1 class="ghz-tag" style="font-size:clamp(30px,6vw,56px)">{{t.heroTitle}}</h1>
+<p style="margin:0;color:#D6D3E0;font-size:clamp(16px,2.2vw,20px);line-height:1.6;max-width:640px">{{t.heroText}}</p>
+
+</div>
+</section>
+<section style="max-width:1240px;margin:0 auto;padding:clamp(56px,9vw,110px) clamp(18px,4vw,32px);display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:flex-start">
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0 0 4px;font-size:clamp(26px,4vw,36px);font-weight:800">{{t.directTitle}}</h2>
+<a href="tel:+4915772996036" class="ghz-card" style="display:flex;gap:16px;align-items:center;padding:18px;border:1px solid #ECE6EC;border-radius:18px"><span style="width:52px;height:52px;flex-shrink:0;border-radius:14px;background:#F7F4F7;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A1366E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:700;color:#6A6C80">{{t.phone}}</span><span style="font-size:19px;font-weight:800">+49 157 72996036</span></span></a>
+<a href="mailto:info@ghzbau.de" class="ghz-card" style="display:flex;gap:16px;align-items:center;padding:18px;border:1px solid #ECE6EC;border-radius:18px"><span style="width:52px;height:52px;flex-shrink:0;border-radius:14px;background:#F7F4F7;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A1366E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:700;color:#6A6C80">E-Mail</span><span style="font-size:19px;font-weight:800">info@ghzbau.de</span></span></a>
+<div style="display:flex;gap:16px;align-items:flex-start;padding:18px;border:1px solid #ECE6EC;border-radius:18px"><span style="width:52px;height:52px;flex-shrink:0;border-radius:14px;background:#F7F4F7;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A1366E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:14px;font-weight:700;color:#6A6C80">{{t.address}}</span><span style="font-size:18px;font-weight:700;line-height:1.4">GHZ Bau GmbH<br>Rheinpromenade 2<br>40789 Monheim am Rhein</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Rheinpromenade+2+40789+Monheim+am+Rhein" style="font-weight:700;color:#A1366E;font-size:15px;padding:6px 0">{{t.route}} →</a></span></div>
+<div style="background:#1C1E33;color:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;margin-top:4px">
+<span style="font-weight:800;font-size:19px">{{t.coopBoxTitle}}</span>
+<span style="font-size:15px;line-height:1.6;color:#D6D3E0">{{t.coopBoxText}}</span>
+<a href="zusammenarbeit.html" style="align-self:flex-start;background:#FCB414;color:#1C1E33;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px">{{t.navCoop}} →</a>
+</div>
+</div>
+<div style="flex:1.3 1 380px;min-width:0">
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{submit}}" style="background:#fff;border:1px solid #ECE6EC;border-radius:22px;padding:clamp(20px,3.5vw,36px);display:flex;flex-direction:column;gap:16px;box-shadow:0 14px 40px rgba(28,30,51,.06)">
+<h2 style="margin:0;font-size:clamp(24px,3.5vw,30px);font-weight:800">{{t.formTitle}}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px">
+<label class="ghz-lb">{{t.name}} *<input class="ghz-in" type="text" name="name" autocomplete="name" required></label>
+<label class="ghz-lb">{{t.phone}}<input class="ghz-in" type="tel" name="tel" autocomplete="tel"></label>
+</div>
+<label class="ghz-lb">E-Mail *<input class="ghz-in" type="email" name="email" autocomplete="email" required></label>
+<label class="ghz-lb">{{t.subject}}<select class="ghz-in" name="topic"><sc-for list="{{t.topics}}" as="o" hint-placeholder-count="4"><option>{{o}}</option></sc-for></select></label>
+<label class="ghz-lb">{{t.message}} *<textarea class="ghz-in" name="msg" rows="5" required style="resize:vertical"></textarea></label>
+<label style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#3A3C52"><input type="checkbox" name="consent" value="ja" required style="width:22px;height:22px;margin:0;flex-shrink:0;accent-color:#A1366E"><span>{{t.consent}} <a href="impressum.html#datenschutz" style="color:#A1366E;font-weight:700;text-decoration:underline">{{t.privacy}}</a>.</span></label>
+<button type="submit" style="align-self:flex-start;border:0;background:#A1366E;color:#fff;border-radius:12px;padding:15px 28px;min-height:48px;font-weight:700;font-size:17px">{{t.send}}</button>
+</form>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div role="status" style="background:#F7F4F7;border-radius:20px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+<span style="width:56px;height:56px;border-radius:16px;background:#A1366E;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+<h3 style="margin:0;font-size:26px;font-weight:800">{{t.thanksTitle}}</h3>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3A3C52">{{t.thanksText}}</p>
+<button type="button" onClick="{{reset}}" style="border:2px solid #1C1E33;background:#fff;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:700;font-size:15px;color:#1C1E33">{{t.again}}</button>
+</div></sc-if>
+</div>
+</section>
+<footer style="background:#1C1E33;color:#D6D3E0">
+<div style="max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,80px) clamp(18px,4vw,32px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px"><img src="img/logo.svg" alt="" style="width:44px;height:44px"><span style="font-weight:800;font-size:19px;color:#fff">GHZ BAU GmbH</span></div>
+<p style="margin:0;font-size:16px;line-height:1.6">{{t.footerClaim}}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:16px">
+<span style="color:#FCB414;font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase">{{t.navContact}}</span>
+<span>Rheinpromenade 2<br>40789 Monheim am Rhein</span>
+<a href="tel:+4915772996036" style="color:#fff">+49 157 72996036</a>
+<a href="mailto:info@ghzbau.de" style="color:#fff">info@ghzbau.de</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:16px">
+<span style="color:#FCB414;font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase">{{t.navH}}</span>
+<a href="index.html" style="color:#D6D3E0">{{t.navHome}}</a>
+<a href="ueber-uns.html" style="color:#D6D3E0">{{t.navAbout}}</a>
+<a href="projekte.html" style="color:#D6D3E0">{{t.navProjects}}</a>
+<a href="aktuelles.html" style="color:#D6D3E0">{{t.navNews}}</a>
+<a href="zusammenarbeit.html" style="color:#D6D3E0">{{t.navCoop}}</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:16px">
+<span style="color:#FCB414;font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase">{{t.legal}}</span>
+<a href="impressum.html#impressum" style="color:#D6D3E0">Impressum</a>
+<a href="impressum.html#datenschutz" style="color:#D6D3E0">{{t.privacy}}</a>
+</div>
+</div>
+<div style="max-width:1240px;margin:0 auto;padding:24px clamp(18px,4vw,32px) 32px;border-top:1px solid #34364D;font-size:14px;color:#A9A6B8">{{t.copyright}}</div>
+</footer>
+</div></template>
+
+<form name="projekt" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="company"><input name="name"><input name="email"><input name="phone"><input name="trades"><input name="location"><input name="period"><textarea name="message"></textarea><input name="bot-field"></form>
+<form name="job" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="phone"><input name="email"><input name="home"><input name="trades"><input name="experience"><input name="available_from"><input name="languages"><textarea name="message"></textarea><input name="bot-field"></form>
+<form name="kontakt" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="tel"><input name="email"><input name="topic"><textarea name="msg"></textarea><input name="bot-field"></form>
+
+<script src="js/dc.js"></script>
+<script>
+
+var SUPA_URL = 'https://yesbnicuvacvzcdqwasv.supabase.co', SUPA_KEY = 'sb_publishable_Bs5FI-Zg5r1Bv8O08rmLOw_lDTnpvQ_';
+function supaGet(path) {
+  return fetch(SUPA_URL + '/rest/v1/' + path, { headers: { apikey: SUPA_KEY, Accept: 'application/json' } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+}
+function firstSentence(t) { if (!t) return ''; var m = t.match(/^.*?[.!?](\s|$)/); var s = (m ? m[0] : t).trim(); return s.length > 160 ? s.slice(0, 157) + '…' : s; }
+window.sendInquiry = function (kind, form) {
+  var fd = new FormData(form), data = {};
+  fd.forEach(function (v, k) { if (k === 'consent') return; data[k] = data[k] ? data[k] + ', ' + v : v; });
+  var row = { kind: kind, name: data.name || data.company || null, email: data.email || null, phone: data.phone || data.tel || null,
+    message: data.message || data.msg || null, data: data, lang: (function () { try { return localStorage.getItem('ghz-lang') || 'de'; } catch (e) { return 'de'; } })() };
+  fetch(SUPA_URL + '/rest/v1/inquiries', { method: 'POST', headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).catch(function () {});
+  var nf = new URLSearchParams(); nf.append('form-name', kind);
+  Object.keys(data).forEach(function (k) { nf.append(k, data[k]); });
+  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: nf.toString() }).catch(function () {});
+};
+
+const IMG = {
+  hala: 'img/halle.jpg',
+  vzt: 'img/technikraum.jpg',
+  leiter: 'img/monteure.jpg'
+};
+const LS_KEY = 'ghz-lang';
+function readLang() { try { return localStorage.getItem(LS_KEY) === 'cz' ? 'cz' : 'de'; } catch (e) { return 'de'; } }
+function writeLang(v) { try { localStorage.setItem(LS_KEY, v); } catch (e) {} }
+function readHash() { try { return (window.location.hash || '').replace('#', ''); } catch (e) { return ''; } }
+const COMMON = {
+  de: { navLabel: 'Hauptnavigation', navHome: 'Startseite', navAbout: 'Über uns', navProjects: 'Projekte', navNews: 'Aktuelles', navContact: 'Kontakt', navCoop: 'Zusammenarbeit', navH: 'Navigation', menu: 'Menü öffnen',
+    vent: 'Lüftung', heat: 'Heizung', san: 'Sanitär', call: 'Jetzt anrufen', requestProject: 'Projekt anfragen',
+    footerClaim: 'Lüftung, Heizung und Sanitär – alles aus einer Hand, deutschlandweit.', legal: 'Rechtliches', privacy: 'Datenschutz', copyright: '© 2026 GHZ Bau GmbH. Alle Rechte vorbehalten.' },
+  cz: { navLabel: 'Hlavní navigace', navHome: 'Úvod', navAbout: 'O nás', navProjects: 'Projekty', navNews: 'Aktuality', navContact: 'Kontakt', navCoop: 'Spolupráce', navH: 'Navigace', menu: 'Otevřít menu',
+    vent: 'Vzduchotechnika', heat: 'Topení', san: 'Sanita', call: 'Zavolejte nám', requestProject: 'Poptat projekt',
+    footerClaim: 'Vzduchotechnika, topení a sanita – vše z jedné ruky, po celém Německu.', legal: 'Právní informace', privacy: 'Ochrana osobních údajů', copyright: '© 2026 GHZ Bau GmbH. Všechna práva vyhrazena.' }
+};
+const LANG_ON = 'font:inherit;font-weight:700;border:0;background:#1C1E33;color:#fff;padding:8px 14px;min-height:36px';
+const LANG_OFF = 'font:inherit;font-weight:700;border:0;background:#fff;color:#1C1E33;padding:8px 14px;min-height:36px';
+const LANGM_ON = 'font:inherit;font-weight:700;flex:1;min-height:46px;border:0;border-radius:10px;background:#1C1E33;color:#fff';
+const LANGM_OFF = 'font:inherit;font-weight:700;flex:1;min-height:46px;border:1px solid #DDD6DD;border-radius:10px;background:#fff;color:#1C1E33';
+const CHIP = 'font-size:15px;font-weight:700;padding:10px 18px;min-height:44px;border-radius:999px;white-space:nowrap;';
+const CHIP_ON = CHIP + 'border:2px solid #A1366E;background:#A1366E;color:#fff';
+const CHIP_OFF = CHIP + 'border:2px solid #DDD6DD;background:#fff;color:#1C1E33';
+function baseVals(self, PT) {
+  const st = self.state || {};
+  const lang = st.lang || readLang();
+  const t = Object.assign({}, COMMON[lang], PT[lang]);
+  const open = !!st.menuOpen;
+  const setLang = (v) => { writeLang(v); self.setState({ lang: v, menuOpen: false }); };
+  return { st, lang, t, isDe: lang === 'de', isCz: lang === 'cz',
+    deStyle: lang === 'de' ? LANG_ON : LANG_OFF, czStyle: lang === 'cz' ? LANG_ON : LANG_OFF,
+    deStyleM: lang === 'de' ? LANGM_ON : LANGM_OFF, czStyleM: lang === 'cz' ? LANGM_ON : LANGM_OFF,
+    setDe: () => setLang('de'), setCz: () => setLang('cz'),
+    menuOpen: open, toggleMenu: () => self.setState({ menuOpen: !open }) };
+}
+function topScroll() { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
+
+const T = {
+  de: { heroTitle: 'Kontakt', heroText: 'Rufen Sie an, schreiben Sie uns oder nutzen Sie das Formular – wir melden uns zeitnah.',
+    directTitle: 'Direkter Draht', address: 'Adresse', route: 'Route planen', coopBoxTitle: 'Projekt oder Bewerbung?', coopBoxText: 'Für Projektanfragen und Bewerbungen nutzen Sie am besten unsere Formulare unter Zusammenarbeit.',
+    formTitle: 'Schreiben Sie uns', subject: 'Worum geht es?', topics: ['Allgemeine Frage', 'Lüftung', 'Heizung', 'Sanitär', 'Sonstiges'],
+    consent: 'Ich bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden. Mehr in der', thanksTitle: 'Vielen Dank!', thanksText: 'Ihre Nachricht ist bei uns angekommen. Wir melden uns so schnell wie möglich.', again: 'Neue Nachricht', send: 'Absenden', phone: 'Telefon', name: 'Name', message: 'Nachricht', },
+  cz: { heroTitle: 'Kontakt', heroText: 'Zavolejte, napište nám nebo použijte formulář – brzy se ozveme.',
+    directTitle: 'Přímý kontakt', address: 'Adresa', route: 'Naplánovat trasu', coopBoxTitle: 'Projekt nebo práce?', coopBoxText: 'Pro poptávky projektů a přihlášky do týmu použijte prosím formuláře v sekci Spolupráce.',
+    formTitle: 'Napište nám', subject: 'Čeho se dotaz týká?', topics: ['Obecný dotaz', 'Vzduchotechnika', 'Topení', 'Sanita', 'Jiné'],
+    consent: 'Souhlasím se zpracováním svých údajů za účelem vyřízení poptávky. Více v části', thanksTitle: 'Děkujeme!', thanksText: 'Vaše zpráva k nám dorazila. Ozveme se co nejdříve.', again: 'Nová zpráva', send: 'Odeslat', phone: 'Telefon', name: 'Jméno', message: 'Zpráva', }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const b = baseVals(this, T); const sent = !!b.st.sent;
+    return Object.assign(b, { sent, notSent: !sent,
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); if (window.sendInquiry) window.sendInquiry('kontakt', e.target); this.setState({ sent: true }); },
+      reset: () => this.setState({ sent: false }) });
+  }
+}
+
+
+(Promise.resolve()).then(function () { mountDC(Component, document.getElementById('app'), document.getElementById('tpl')); });
+</script>
+</body>
+</html>

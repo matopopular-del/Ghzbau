@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, Pressable, ScrollView, Share, Switch, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, Share, Switch, Text, View } from 'react-native';
 import * as XLSX from 'xlsx';
 import { Btn, C, Card, Chip, Empty, Field, H2, Icon, Loading, Muted, Screen, Seg, StoredImage, Trades, useToast } from '../components/ui';
 import { ScreenDef, Shell, TabDef, useNav } from '../components/shell';
@@ -17,15 +17,16 @@ function Dash() {
   const { t, lang } = useLang();
   const nav = useNav();
   const d = useLoad(async () => {
-    const [people, att, sites, probs, proj, diary] = await Promise.all([
+    const [people, att, sites, probs, proj, diary, inq] = await Promise.all([
       supabase.from('profiles').select('id, full_name').eq('role', 'worker').eq('active', true),
       supabase.from('attendance').select('user_id').eq('work_date', today()),
       supabase.from('sites').select('id, name_cz, name_de').eq('active', true),
       supabase.from('diary_entries').select('id').not('problems', 'is', null).gte('entry_date', addDays(today(), -7)),
       supabase.from('web_projects').select('id').eq('published', true),
       supabase.from('diary_entries').select('*').order('created_at', { ascending: false }).limit(6),
+      supabase.from('inquiries').select('id', { count: 'exact', head: true }).eq('done', false),
     ]);
-    return { people: must(people) as any[], att: must(att) as any[], sites: must(sites) as any[], probs: must(probs) as any[], proj: must(proj) as any[], diary: must(diary) as DiaryEntry[] };
+    return { people: must(people) as any[], att: must(att) as any[], sites: must(sites) as any[], probs: must(probs) as any[], proj: must(proj) as any[], diary: must(diary) as DiaryEntry[], inq: inq.count ?? 0 };
   });
   if (d.loading || !d.data) return <Loading />;
   const x = d.data;
@@ -51,7 +52,10 @@ function Dash() {
         <Btn kind="primary" small title={'+ ' + t.addProject} onPress={() => nav.push('webEdit', { kind: 'project' })} style={{ flex: 1 }} />
         <Btn kind="yellow" small title={'+ ' + t.addPost} onPress={() => nav.push('webEdit', { kind: 'post' })} style={{ flex: 1 }} />
       </View>
-      <Btn kind="dark" small icon="people" title={t.accounts} onPress={() => nav.push('accounts')} />
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Btn kind="dark" small icon="people" title={t.accounts} onPress={() => nav.push('accounts')} style={{ flex: 1 }} />
+        <Btn kind="dark" small icon="news" title={t.inquiries + (x.inq ? ` (${x.inq})` : '')} onPress={() => nav.push('inquiries')} style={{ flex: 1 }} />
+      </View>
       <H2>{t.latestDiary}</H2>
       {x.diary.map((e) => (
         <Card key={e.id} style={[{ flexDirection: 'row', gap: 12, alignItems: 'center', padding: 10 }, e.problems ? { borderLeftWidth: 4, borderLeftColor: C.yellow } : null]}>
@@ -569,6 +573,48 @@ function Messages() {
   );
 }
 
+// ---------------- INQUIRIES (z webu) ----------------
+type Inquiry = { id: string; created_at: string; kind: 'kontakt' | 'projekt' | 'job'; name: string | null; email: string | null; phone: string | null; message: string | null; data: Record<string, string>; done: boolean };
+function Inquiries() {
+  const { t } = useLang();
+  const [mode, setMode] = useState<'open' | 'done'>('open');
+  const list = useLoad(async () => must(await supabase.from('inquiries').select('*').order('created_at', { ascending: false }).limit(200)) as Inquiry[]);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const KIND: Record<string, string> = { kontakt: t.inqContact, projekt: t.inqProject, job: t.inqJob };
+  const toggle = async (q: Inquiry) => { await supabase.from('inquiries').update({ done: !q.done }).eq('id', q.id); list.reload(); };
+  const del = (q: Inquiry) => Alert.alert(t.delete, q.name ?? '', [{ text: t.cancel, style: 'cancel' }, { text: t.delete, style: 'destructive', onPress: async () => { await supabase.from('inquiries').delete().eq('id', q.id); list.reload(); } }]);
+  if (list.loading && !list.data) return <Loading />;
+  const rows = (list.data ?? []).filter((q) => (mode === 'done' ? q.done : !q.done));
+  const skip = new Set(['name', 'email', 'phone', 'message', 'msg', 'tel', 'bot-field']);
+  return (
+    <Screen>
+      <Seg value={mode} onChange={(v) => setMode(v as any)} items={[{ key: 'open', label: t.inqOpen }, { key: 'done', label: t.inqDone }]} />
+      {rows.length === 0 ? <Empty text={t.inqEmpty} /> : null}
+      {rows.map((q) => {
+        const open = openId === q.id;
+        const extra = Object.entries(q.data ?? {}).filter(([k, v]) => !skip.has(k) && v);
+        return (
+          <Pressable key={q.id} onPress={() => setOpenId(open ? null : q.id)} onLongPress={() => del(q)}>
+            <Card style={{ gap: 6, borderLeftWidth: 4, borderLeftColor: q.kind === 'job' ? C.yellow : q.kind === 'projekt' ? C.purple : C.navy }}>
+              <Muted>{fmtDate(q.created_at.slice(0, 10))} · {KIND[q.kind]}</Muted>
+              <Text style={{ fontWeight: '800', fontSize: 16 }}>{q.name || q.email || '—'}</Text>
+              {q.message ? <Text numberOfLines={open ? undefined : 2} style={{ color: '#3A3C52', lineHeight: 21 }}>{q.message}</Text> : null}
+              {open ? (
+                <View style={{ gap: 6, marginTop: 4 }}>
+                  {extra.map(([k, v]) => <Text key={k} style={{ fontSize: 14 }}><Text style={{ fontWeight: '700' }}>{k}: </Text>{String(v)}</Text>)}
+                  {q.email ? <Btn small kind="primary" title={'✉ ' + q.email} onPress={() => Linking.openURL('mailto:' + q.email)} /> : null}
+                  {q.phone ? <Btn small kind="dark" title={'☎ ' + q.phone} onPress={() => Linking.openURL('tel:' + q.phone!.replace(/\s/g, ''))} /> : null}
+                  <Btn small kind="yellow" title={q.done ? t.inqReopen : t.inqMarkDone} onPress={() => toggle(q)} />
+                </View>
+              ) : null}
+            </Card>
+          </Pressable>
+        );
+      })}
+    </Screen>
+  );
+}
+
 export function AdminApp() {
   const { t } = useLang();
   const tabs: TabDef[] = useMemo(() => [
@@ -588,6 +634,7 @@ export function AdminApp() {
     siteEdit: { title: (p) => (p?.id ? t.tabSites : t.newSite), render: (p) => <SiteEdit id={p?.id} onDone={p?.onDone} /> },
     person: { title: () => t.people, render: (p) => <Person id={p.id} onDone={p.onDone} /> },
     accounts: { title: () => t.accounts, render: () => <Accounts /> },
+    inquiries: { title: () => t.inquiries, render: () => <Inquiries /> },
     accountNew: { title: () => t.newAccount, render: (p) => <AccountNew onDone={p?.onDone} /> },
   };
   return <Shell tabs={tabs} screens={screens} dark />;
