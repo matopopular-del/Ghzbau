@@ -148,6 +148,13 @@ create table if not exists public.web_posts (
   created_at timestamptz not null default now()
 );
 
+
+-- Přístup pro aplikaci (nové projekty Supabase nemusí tabulky zpřístupnit automaticky)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant select on public.web_projects, public.web_posts to anon;
+grant execute on all functions in schema public to anon, authenticated;
+
 -- =====================================================================
 -- Oprávnění (Row Level Security)
 -- =====================================================================

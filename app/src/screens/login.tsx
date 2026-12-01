@@ -46,12 +46,14 @@ export function Login() {
 }
 
 export function NoProfile() {
-  const { signOut } = useAuth();
+  const { signOut, profileError, reloadProfile } = useAuth();
   const { t } = useLang();
   return (
     <View style={{ flex: 1, backgroundColor: C.navy, justifyContent: 'center', padding: 24, gap: 16 }}>
       <Logo size={64} />
       <Text style={{ color: '#fff', fontSize: 18, fontWeight: '700' }}>Účet není aktivní. Obrať se na vedení. · Konto ist nicht aktiv. Bitte an die Leitung wenden.</Text>
+      {profileError ? <Text selectable style={{ color: '#FFB4B4', fontSize: 13 }}>{profileError}</Text> : null}
+      <Btn kind="soft" title="↻" onPress={reloadProfile} />
       <Btn kind="yellow" title={t.logout} onPress={signOut} />
     </View>
   );
