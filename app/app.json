@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "GHZ Bau",
+    "slug": "ghz-bau",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "ghzbau",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "de.ghzbau.app"
+    },
+    "android": {
+      "package": "de.ghzbau.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Fotky do stavebního deníku · Fotos für das Bautagebuch",
+          "cameraPermission": "Fotky do stavebního deníku · Fotos für das Bautagebuch",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
