@@ -11,7 +11,7 @@ Aplikace pro dělníky a vedení GHZ Bau GmbH (Android, později i iPhone). Post
 2. **Authentication → Users → Add user** → založ svůj účet (zaškrtni *Auto Confirm User*).
 3. V SQL Editoru spusť (se svým e-mailem):
    `update public.profiles set role = 'admin', full_name = 'Jméno Příjmení' where email = 'tvuj@email.cz';`
-4. Účty dělníků zakládej stejně v *Authentication → Add user*; v aplikaci (Docházka → klik na jméno) jim nastavíš jméno.
+4. Spusť i `supabase/accounts.sql` – pak vedení zakládá účty (vedení i dělníky) přímo v aplikaci: **Přehled → Správa účtů**.
 5. Připojení k Supabase je v `app/src/config.ts` (nebo GitHub → Settings → Variables: `SUPABASE_URL`, `SUPABASE_ANON_KEY`).
 
 ## Sestavení APK

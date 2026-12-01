@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Share, Switch, Text, View } from 'react-native';
 import * as XLSX from 'xlsx';
 import { Btn, C, Card, Chip, Empty, Field, H2, Icon, Loading, Muted, Screen, Seg, StoredImage, Trades, useToast } from '../components/ui';
 import { ScreenDef, Shell, TabDef, useNav } from '../components/shell';
@@ -51,6 +51,7 @@ function Dash() {
         <Btn kind="primary" small title={'+ ' + t.addProject} onPress={() => nav.push('webEdit', { kind: 'project' })} style={{ flex: 1 }} />
         <Btn kind="yellow" small title={'+ ' + t.addPost} onPress={() => nav.push('webEdit', { kind: 'post' })} style={{ flex: 1 }} />
       </View>
+      <Btn kind="dark" small icon="people" title={t.accounts} onPress={() => nav.push('accounts')} />
       <H2>{t.latestDiary}</H2>
       {x.diary.map((e) => (
         <Card key={e.id} style={[{ flexDirection: 'row', gap: 12, alignItems: 'center', padding: 10 }, e.problems ? { borderLeftWidth: 4, borderLeftColor: C.yellow } : null]}>
@@ -397,7 +398,7 @@ function People() {
           </Card>
         );
       })}
-      <Muted>{t.accountsHint}</Muted>
+      <Btn kind="dark" icon="people" title={t.accounts} onPress={() => nav.push('accounts')} />
     </Screen>
   );
 }
@@ -408,7 +409,14 @@ function Person({ id, onDone }: { id: string; onDone?: () => void }) {
   const toast = useToast();
   const { session } = useAuth();
   const [p, setP] = useState<Profile | null>(null);
+  const [newPw, setNewPw] = useState('');
   useLoad(async () => { setP(must(await supabase.from('profiles').select('*').eq('id', id).single()) as Profile); return null; }, [id]);
+  const setPassword = async () => {
+    const { error } = await supabase.rpc('admin_set_password', { p_user: id, p_password: newPw });
+    if (error) return toast(t.error + ': ' + error.message);
+    Share.share({ message: `GHZ Bau\n${t.email}: ${p?.email ?? ''}\n${t.password}: ${newPw}` });
+    setNewPw('');
+  };
   if (!p) return <Loading />;
   const save = async () => {
     const { error } = await supabase.from('profiles').update({ full_name: p.full_name, role: p.role, active: p.active }).eq('id', id);
@@ -429,6 +437,93 @@ function Person({ id, onDone }: { id: string; onDone?: () => void }) {
         <Switch value={p.active} onValueChange={(v) => setP({ ...p, active: v })} trackColor={{ true: C.purple2, false: '#DDD6DD' }} thumbColor="#fff" />
       </Card>
       <Btn title={t.save} onPress={save} />
+    </Screen>
+  );
+}
+
+
+// ---------------- ACCOUNTS ----------------
+function genPassword() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  let out = '';
+  for (let i = 0; i < 10; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  return out;
+}
+
+function Accounts() {
+  const { t } = useLang();
+  const nav = useNav();
+  const list = useLoad(async () => must(await supabase.from('profiles').select('*').order('role').order('full_name')) as Profile[]);
+  return (
+    <Screen>
+      <Btn title={'+ ' + t.newAccount} onPress={() => nav.push('accountNew', { onDone: list.reload })} />
+      {list.loading ? <Loading /> : (list.data ?? []).map((p) => (
+        <Pressable key={p.id} onPress={() => nav.push('person', { id: p.id, onDone: list.reload })}>
+          <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12, opacity: p.active ? 1 : 0.55 }}>
+            <View style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: p.role === 'admin' ? C.navy : C.pink, alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ color: p.role === 'admin' ? C.yellow : C.purple, fontWeight: '800' }}>{(p.full_name || p.email || '?').split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase()}</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontWeight: '800', fontSize: 15 }}>{p.full_name || '—'}</Text>
+              <Muted>{p.email}</Muted>
+            </View>
+            <View style={{ alignItems: 'flex-end', gap: 4 }}>
+              <Text style={{ fontSize: 12, fontWeight: '800', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, overflow: 'hidden', backgroundColor: p.role === 'admin' ? C.navy : C.soft, color: p.role === 'admin' ? '#fff' : C.text }}>{p.role === 'admin' ? t.admin : t.worker}</Text>
+              {!p.active ? <Muted>{t.inactive}</Muted> : null}
+            </View>
+          </Card>
+        </Pressable>
+      ))}
+    </Screen>
+  );
+}
+
+function AccountNew({ onDone }: { onDone?: () => void }) {
+  const { t } = useLang();
+  const nav = useNav();
+  const toast = useToast();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [pw, setPw] = useState(genPassword());
+  const [role, setRole] = useState<'worker' | 'admin'>('worker');
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState<{ email: string; pw: string } | null>(null);
+  const create = async () => {
+    setBusy(true);
+    const { error } = await supabase.rpc('admin_create_user', { p_email: email.trim(), p_password: pw, p_name: name.trim(), p_role: role });
+    setBusy(false);
+    if (error) return toast(t.error + ': ' + error.message);
+    onDone?.();
+    setDone({ email: email.trim().toLowerCase(), pw });
+  };
+  const share = () => Share.share({ message: `GHZ Bau\n${t.email}: ${done!.email}\n${t.password}: ${done!.pw}` });
+  if (done) return (
+    <Screen>
+      <Card style={{ gap: 12, padding: 18 }}>
+        <H2>{t.accountCreated}</H2>
+        <Text selectable style={{ fontSize: 16 }}>{t.email}: <Text style={{ fontWeight: '800' }}>{done.email}</Text></Text>
+        <Text selectable style={{ fontSize: 16 }}>{t.password}: <Text style={{ fontWeight: '800' }}>{done.pw}</Text></Text>
+        <Muted>{t.passHint}</Muted>
+        <Btn kind="yellow" title={t.sendLogin} onPress={share} />
+        <Btn kind="soft" title={t.back} onPress={nav.pop} />
+      </Card>
+    </Screen>
+  );
+  return (
+    <Screen>
+      <Field label={t.name} value={name} onChange={setName} />
+      <Field label={t.email} value={email} onChange={setEmail} keyboard="email-address" />
+      <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
+        <Field label={t.password} value={pw} onChange={setPw} />
+        <Btn small kind="soft" title={t.generate} onPress={() => setPw(genPassword())} style={{ minHeight: 46 }} />
+      </View>
+      <Text style={{ fontSize: 13, fontWeight: '700' }}>{t.role}</Text>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Chip label={t.worker} active={role === 'worker'} onPress={() => setRole('worker')} />
+        <Chip label={t.admin} active={role === 'admin'} onPress={() => setRole('admin')} />
+      </View>
+      {role === 'admin' ? <Text style={{ backgroundColor: C.warn, borderRadius: 10, padding: 10, fontSize: 13, overflow: 'hidden' }}>{t.adminWarn}</Text> : null}
+      <Btn title={t.createAccount} onPress={create} disabled={busy || !email.trim() || pw.length < 6} />
     </Screen>
   );
 }
@@ -492,6 +587,8 @@ export function AdminApp() {
     webEdit: { title: (p) => (p.kind === 'project' ? (p.id ? t.projects : t.addProject) : p.id ? t.posts : t.addPost), render: (p) => <WebEdit kind={p.kind} id={p.id} onDone={p.onDone} /> },
     siteEdit: { title: (p) => (p?.id ? t.tabSites : t.newSite), render: (p) => <SiteEdit id={p?.id} onDone={p?.onDone} /> },
     person: { title: () => t.people, render: (p) => <Person id={p.id} onDone={p.onDone} /> },
+    accounts: { title: () => t.accounts, render: () => <Accounts /> },
+    accountNew: { title: () => t.newAccount, render: (p) => <AccountNew onDone={p?.onDone} /> },
   };
   return <Shell tabs={tabs} screens={screens} dark />;
 }
